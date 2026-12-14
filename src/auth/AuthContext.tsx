@@ -8,7 +8,6 @@ export const useAuth = () => useContext(Ctx);
 
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<User | null>(null);
-  const [loading, setLoading] = useState(true);
 
   const loadMe = async () => {
   const { data } = await api.get('/users/me');
@@ -16,8 +15,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 };
 
 // initial load: errors here are fine to swallow
+const [loading, setLoading] = useState(() => !!localStorage.getItem('token'));
+
 useEffect(() => {
-  if (!localStorage.getItem('token')) { setLoading(false); return; }
+  if (!localStorage.getItem('token')) return;
   loadMe()
     .catch(() => { localStorage.removeItem('token'); setUser(null); })
     .finally(() => setLoading(false));
