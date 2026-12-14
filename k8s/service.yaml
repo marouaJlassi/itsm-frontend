@@ -1,0 +1,30 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: itsm-frontend
+  namespace: itsm
+spec:
+  selector:
+    app: itsm-frontend
+  ports:
+    - port: 80
+      targetPort: 8080
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: itsm-frontend
+  namespace: itsm
+spec:
+  ingressClassName: nginx
+  rules:
+    - host: itsm.example.com               # change to your hostname
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: itsm-frontend
+                port:
+                  number: 80
