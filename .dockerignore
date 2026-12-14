@@ -1,0 +1,10 @@
+node_modules
+dist
+coverage
+reports
+.git
+.env
+.env.*
+k8s
+monitoring
+Jenkinsfile

@@ -1,0 +1,16 @@
+services:
+  frontend:
+    build:
+      context: .
+      args: { VITE_API_URL: /api }
+    image: itsm-frontend:${TAG:-local}
+    ports:
+      - "${FRONTEND_PORT:-8081}:8080"
+    restart: unless-stopped
+    depends_on: [itsm-backend]
+
+  itsm-backend:                      # name must match the host in nginx.conf
+    image: maroua256/itsm-backend:latest   # your real backend image
+    restart: unless-stopped
+    environment:
+      CORS_ORIGIN: "http://localhost:${FRONTEND_PORT:-8081}"
